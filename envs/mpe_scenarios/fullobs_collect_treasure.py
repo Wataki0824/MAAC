@@ -1,6 +1,6 @@
 import numpy as np
 import seaborn as sns
-from multiagent.core import World, Agent, Landmark, Wall
+from multiagent.core import World, Agent, Landmark
 from multiagent.scenario import BaseScenario
 
 class Scenario(BaseScenario):
@@ -9,6 +9,8 @@ class Scenario(BaseScenario):
         # set any world properties first
         world.cache_dists = True
         world.dim_c = 2
+        # camera zoom (smaller = closer)
+        world.camera_range = 2.0
         num_agents = 8
         num_collectors = 6
         num_deposits = num_agents - num_collectors

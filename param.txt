@@ -1,0 +1,75 @@
+Positional arguments
+
+env_id
+実行する環境名。例: fullobs_collect_treasure / multi_speaker_listener
+model_name
+保存先のモデル名（ディレクトリ名）。例: test_run
+実際の保存先は ./models/<env_id>/<model_name>/runX/ になります。
+Options
+
+--n_rollout_threads
+並列で回す環境数（データ収集の並列数）。大きいほどサンプル収集が速いがCPU負荷増。
+既定: 12
+
+--buffer_length
+リプレイバッファの最大サイズ。大きいほど過去の経験を長く保持。
+既定: 1e6
+
+--n_episodes
+学習するエピソード数。
+既定: 50000
+
+--episode_length
+1エピソードあたりの最大ステップ数。
+既定: 25
+
+--steps_per_update
+学習更新を行う頻度（環境ステップ数あたり）。
+既定: 100
+
+--num_updates
+更新タイミング1回あたりに行う学習更新回数。
+既定: 4
+
+--batch_size
+学習更新時のミニバッチサイズ。
+既定: 1024
+
+--save_interval
+モデルを保存する間隔（エピソード単位）。
+既定: 1000
+
+--pol_hidden_dim
+ポリシーネットの隠れ層ユニット数。
+既定: 128
+
+--critic_hidden_dim
+クリティックネットの隠れ層ユニット数。
+既定: 128
+
+--attend_heads
+Attentionヘッド数（MAACの特徴部分）。
+既定: 4
+
+--pi_lr
+ポリシーの学習率。
+既定: 0.001
+
+--q_lr
+Q（クリティック）の学習率。
+既定: 0.001
+
+--tau
+ターゲットネットの更新率（soft update）。小さいほど更新が緩やか。
+既定: 0.001
+
+--gamma
+割引率。
+既定: 0.99
+
+--reward_scale
+報酬のスケーリング係数。
+既定: 100.0
+
+--use_gpu
+付けるとGPU使用。付けないとCPU。

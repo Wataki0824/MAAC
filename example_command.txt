@@ -1,0 +1,9 @@
+xvfb-run -a python render_policy.py fullobs_collect_treasure models/fullobs_collect_treasure/test_run/run7/model.pt --steps 500 --output /workspace/MAAC/policy_rollout.mp4 --fps 30 --use_gpu
+
+
+
+
+python main.py fullobs_collect_treasure fast_gpu \
+  --n_rollout_threads 20 \
+  --batch_size 16384 \
+  --use_gpu

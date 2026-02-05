@@ -69,17 +69,17 @@ class SubprocVecEnv(VecEnv):
         results = [remote.recv() for remote in self.remotes]
         self.waiting = False
         obs, rews, dones, infos = zip(*results)
-        return np.stack(obs), np.stack(rews), np.stack(dones), infos
+        return np.array(obs, dtype=object), np.array(rews), np.array(dones), infos
 
     def reset(self):
         for remote in self.remotes:
             remote.send(('reset', None))
-        return np.stack([remote.recv() for remote in self.remotes])
+        return np.array([remote.recv() for remote in self.remotes], dtype=object)
 
     def reset_task(self):
         for remote in self.remotes:
             remote.send(('reset_task', None))
-        return np.stack([remote.recv() for remote in self.remotes])
+        return np.array([remote.recv() for remote in self.remotes], dtype=object)
 
     def close(self):
         if self.closed:
@@ -111,8 +111,11 @@ class DummyVecEnv(VecEnv):
         self.actions = actions
 
     def step_wait(self):
-        results = [env.step(a) for (a,env) in zip(self.actions, self.envs)]
-        obs, rews, dones, infos = map(np.array, zip(*results))
+        results = [env.step(a) for (a, env) in zip(self.actions, self.envs)]
+        obs, rews, dones, infos = zip(*results)
+        obs = np.array(obs, dtype=object)
+        rews = np.array(rews)
+        dones = np.array(dones)
         self.ts += 1
         for (i, done) in enumerate(dones):
             if all(done): 
@@ -123,7 +126,7 @@ class DummyVecEnv(VecEnv):
 
     def reset(self):        
         results = [env.reset() for env in self.envs]
-        return np.array(results)
+        return np.array(results, dtype=object)
 
     def close(self):
         return
